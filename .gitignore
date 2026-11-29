@@ -1,0 +1,7 @@
+.env
+*.key
+*.pem
+kubeconfig
+backups/
+*.sql
+*.sql.gz
