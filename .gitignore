@@ -5,3 +5,4 @@ kubeconfig
 backups/
 *.sql
 *.sql.gz
+# 资产平台项目忽略清单
