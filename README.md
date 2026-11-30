@@ -1,6 +1,6 @@
 ```
 # Snipe-IT DevOps Lab
-> 基于 Docker + K3s 部署 Snipe-IT 资产运维平台实战项目
+> 基于 Docker + K3s 部署 Snipe-IT 资产运维平台
 
 ## 📌 项目简介
 Snipe-IT 是开源 IT 资产管理系统，用于公司设备、电脑、配件、员工资产领用归还管理。
