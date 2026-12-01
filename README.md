@@ -1,24 +1,11 @@
-```
-# Snipe-IT DevOps Lab
-> 基于 Docker + K3s 部署 Snipe-IT 资产运维平台
+Snipe-IT 资产管理平台容器化部署实践
 
-## 📌 项目简介
-Snipe-IT 是开源 IT 资产管理系统，用于公司设备、电脑、配件、员工资产领用归还管理。
-本项目使用 Docker Compose、K3s(Kubernetes) 两种方式部署，配套 CI 自动校验、数据库备份方案。
+技术栈： Ubuntu、Docker Compose、Nginx、MariaDB、K3s、Kubernetes
 
-## 🧱 架构
-- Snipe-IT Web 服务
-- MySQL 数据库
-- Redis 缓存
-- Nginx 反向代理
-- K3s 轻量 Kubernetes
-- 定时备份脚本
+基于 Docker Compose 部署开源资产管理平台 Snipe-IT，完成应用与 MariaDB 服务编排、数据库连接配置及数据持久化。
 
-## 📂 目录结构
-```
+配置 Nginx 访问入口，实现平台 Web 页面访问与基础运行验证。
 
-├── docker-compose.yml    # compose 部署清单
-├── k8s/                  # k3s yaml 资源
-├── .env                  # 环境变量配置
-├── backup/               # 数据库备份脚本
-└── .github/workflows/    # CI 流水线
+尝试将原有 Compose 部署架构迁移至 K3s，编写 Kubernetes 部署及服务配置，实践容器编排与应用迁移。
+
+针对 Kubernetes 环境下数据库 Pod 启动异常及应用访问 404 问题开展排障，目前迁移过程仍在完善中。
