@@ -1,8 +1,18 @@
+# 敏感配置
 .env
 *.key
 *.pem
 kubeconfig
+
+# 数据备份（不应入库）
 backups/
 *.sql
 *.sql.gz
+
+# 临时/备份文件
+*.bak
+*.tmp
+*.log
+nipeit*
+
 # 资产平台项目忽略清单

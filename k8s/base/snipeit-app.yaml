@@ -25,9 +25,12 @@ spec:
       labels:
         app: snipeit
     spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: snipeit
-          image: snipe/snipe-it:固定并验证的版本标签
+          image: snipe/snipe-it:latest
+          imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 80
@@ -45,22 +48,30 @@ spec:
                 secretKeyRef:
                   name: snipeit-app-secret
                   key: APP_KEY
+            # hostNetwork 直接连主机 Docker DB
+            - name: DB_HOST
+              value: "127.0.0.1"
+            - name: DB_PORT
+              value: "3307"
+            - name: APP_URL
+              value: "http://192.168.80.130"
           volumeMounts:
             - name: app-storage
               mountPath: /var/lib/snipeit
           readinessProbe:
             httpGet:
-              path: /
+              path: /login
               port: 80
-            initialDelaySeconds: 60
+            initialDelaySeconds: 90
             periodSeconds: 15
+            failureThreshold: 10
           resources:
             requests:
               cpu: 200m
               memory: 512Mi
             limits:
               cpu: "1"
-              memory: 1Gi
+              memory: 2Gi
       volumes:
         - name: app-storage
           persistentVolumeClaim:
@@ -72,11 +83,10 @@ metadata:
   name: snipeit
   namespace: snipeit
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: snipeit
   ports:
     - name: http
       port: 80
       targetPort: 80
-      nodePort: 30080
